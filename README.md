@@ -352,6 +352,7 @@ Pass `--model`, `--draft`, and `--mmproj`, or set `GLIMMER_MODEL`, `GLIMMER_DRAF
 | GLIMMER_ZE_BETA | 0.40 | Beta parameter for ZE tree construction (> 0) |
 | GLIMMER_DRAFT_MIN_JOINT_P | 0.0 | Same as --draft-min-joint-p |
 | GLIMMER_ALLOW_LOCAL_FILES | 0 | Set 1 to allow file:// or local paths in image_url |
+| GLIMMER_MAX_GRAPHS | 48 | Max cached CUDA decode graphs; the least recently used ones are dropped |
 | GLIMMER_DEFAULT_REASONING_EFFORT | xhigh | Effort for requests that send none (none, low, medium, high, xhigh) |
 
 ---
