@@ -254,7 +254,7 @@ pub(super) fn finish_seq(
     let mut seq = active.swap_remove(idx);
     if seq.hidraft_pending_bytes > 0 {
         if let Some(df) = drafter {
-            let _ = flush_hidraft_pending(eng, df, &mut seq, true);
+            let _ = flush_hidraft_pending(df, &mut seq, true);
         }
     }
     rkv.in_flight.retain(|inf| inf.req_id != seq.req_id);
@@ -593,7 +593,7 @@ pub(super) fn admit_waiting(
             json_guard: FastJsonGuard::new(req.json_mode),
             suffix,
             planner: HybridDraftPlanner::new(req.params.seed),
-            gov: SpecGovernor::default(),
+            gov: SpecGovernor::new(eng.backend.is_mixed()),
             tx: req.tx,
             t_submit: t_sub,
             prefill_start,
