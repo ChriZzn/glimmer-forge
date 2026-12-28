@@ -354,6 +354,7 @@ Pass `--model`, `--draft`, and `--mmproj`, or set `GLIMMER_MODEL`, `GLIMMER_DRAF
 | GLIMMER_ALLOW_LOCAL_FILES | 0 | Set 1 to allow file:// or local paths in image_url |
 | GLIMMER_MAX_GRAPHS | 48 | Max cached CUDA decode graphs; the least recently used ones are dropped |
 | GLIMMER_DEFAULT_REASONING_EFFORT | xhigh | Effort for requests that send none (none, low, medium, high, xhigh) |
+| GLIMMER_SNAPSHOT_CACHE_MIB | 384 | Host RAM for prefix-cache snapshots (about 55 MiB each, more for long prompts); raise it when many different prompts share one server |
 
 ---
 
